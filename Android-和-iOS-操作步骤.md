@@ -3,16 +3,16 @@
 
 ## 方法1. Windows 免添加配置 adb 环境变量方式
 
-   **注意：**如果你不想在 windows 下面配置 adb，也可以使用不需要配置的 adb 环境变量方式，但是需要在Tool/adb文件下操作，至于如何自动跳转，只需改变执行脚本即可，这里只做演示
+   **注意**：如果你不想在 windows 下面配置 adb，也可以使用不需要配置的 adb 环境变量方式，但是需要在[Tool/adb](          )文件下操作，至于如何自动跳转，只需改变执行脚本即可，这里只做演示
 
-1. 将代码 clone 到本地后尝试把所有代码文件拷贝到 Tool/adb文件夹下
+1. 将代码 clone 到本地后尝试把所有代码文件拷贝到 [Tool/adb](    )文件夹下
 2. 在adb文件下操作：按住 shift + 右键 选择在该文件夹下打开命令窗口
 3. 打开安卓手机的 usb 调试，并连接电脑，在终端输入 `adb devices` 进行测试，如果有连接设备号则表示成功
-4. 打开微信小游戏，点击开始游戏，然后运行代码 `python wechat_jump_py3.py`，点击出现的图形起点和终点，棋子自动跳转
+4. 打开微信小游戏，点击**开始游戏**，然后运行代码 `python wechat_jump_py3.py`，点击出现的图形起点和终点，棋子自动跳转
 ## 方法2. 手动配置 adb 到环境变量中
 
 1. Android 或 Android 模拟器使用 ADB 进行连接：
-     ADB 驱动，可以到[这里](https://adb.clockworkmod.com/)下载
+     * [ADB](                   ) 驱动，可以到[这里](https://adb.clockworkmod.com/)下载
 2. 如果你是 Android + macOS，请参考下面的配置：
      * 安装 Python 2.7/3
      * 使用 brew 进行安装 brew cask install android-platform-tools
@@ -20,19 +20,19 @@
      表明设备已连接: 
      * `List of devices attached`
      * `6934dc33    device`
-     * 部分新机型可能需要再另外勾上允许模拟点击权限
+     * 部分新机型可能需要再另外勾上**允许模拟点击**权限
      * 小米设备除了 USB 调试，还要打开底下的 USB 调试（安全）
      * USB 可能要设置成 MTP 模式
 3. 如果你是 Android + Windows，请参考下面的配置：
      * 安装Python 2.7/3
-     * 安装 ADB 后，请在环境变量里将 adb 的安装路径保存到 PATH 变量里，确保 adb 命令可以被识别到
+     * 安装 [ADB](   ) 后，请在**环境变量**里将 adb 的安装路径保存到 PATH 变量里，确保 adb 命令可以被识别到
      * 同 Android + macOS 测试连接
 4. 安装依赖文件
      * `pip install -r requirements.txt`
 ## 操作步骤
 
 1. 安卓手机打开 USB 调试，设置 > 开发者选项 > USB 调试
-2. 电脑与手机 USB 线连接，确保执行 adb devices 可以找到设备 ID
+2. 电脑与手机 USB 线连接，确保执行 `adb devices` 可以找到设备 ID
 3. 界面转至微信跳一跳游戏，点击开始游戏
 4. 进入项目目录，运行 `python wechat_jump_auto.py` ，如果手机弹出界面显示 USB 授权，请点击确认
 5. 请按照你的机型或手机分辨率从 `./config/` 文件夹找到相应的配置，把对应的 `config.json` 拷贝到项目根目录，与 *.py 同级
@@ -59,11 +59,11 @@
      * 手动辅助跳
          * 命令行运行 `python3 wechat_jump_iOS_py3.py`
          * 依次点击弹出的窗口中的起始位置和目标位置，会自动计算距离后起跳
-         * 根据起跳的精准情况更改 python3 wechat_jump_iOS_py3.py 中的 time_coefficient 参数，直到获得最佳取值
+         * 根据起跳的精准情况更改 `python3 wechat_jump_iOS_py3.py` 中的 `time_coefficient` 参数，直到获得最佳取值
      * 自动连续跳
          * 拷贝 `./config/iPhone` 目录下对应的设备配置文件，重命名并替换到 `./config.json`
-         * 命令行运行 python3 wechat_jump_auto_iOS.py
-         * 会自动计算坐标并连续起跳，根据起跳的精准情况更改 ./config.json 中的 press_coefficient 参数，直到获得最佳取值
+         * 命令行运行 `python3 wechat_jump_auto_iOS.py`
+         * 会自动计算坐标并连续起跳，根据起跳的精准情况更改 `./config.json` 中的 `press_coefficient` 参数，直到获得最佳取值
 # 三、虚拟环境
 
 > 考虑到生产环境的规范性，实验与项目之间不受干扰，请尽量用新的虚拟环境来完成实验
