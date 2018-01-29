@@ -18,8 +18,10 @@
      * 使用 brew 进行安装 brew cask install android-platform-tools
      * 安装完后插入安卓设备且安卓已打开 USB 调试模式，终端输入 `adb devices` ，显示如下两行
      表明设备已连接: 
-     * `List of devices attached`
-     * `6934dc33    device`
+     ```
+         List of devices attached
+         6934dc33    device
+     ```
      * 部分新机型可能需要再另外勾上**允许模拟点击**权限
      * 小米设备除了 USB 调试，还要打开底下的 USB 调试（安全）
      * USB 可能要设置成 MTP 模式
@@ -75,7 +77,8 @@
  * 激活虚拟环境：MacOS: `source activate wechat_env`/Win：`activate wechat_env`
  * 安装所需要的包，比如`matplotlib`等，建议使用`conda install package_name`来避免虚拟环境包的路径问题
 **接下来的操作非必须，仅当实验完成后可操作，试验阶段全程在虚拟环境中操作，进入虚拟环境会有前置符号表示如：**
-
-  `(wechat_env) ~/Desktop/wechat_jump_game-master>`
+   ```
+   (wechat_env) ~/Desktop/wechat_jump_game-master>
+   ```
    * 退出虚拟环境：MacOS: `source deactivate wechat_env` / Win: `deactivate wecha_env`
    * 删除虚拟环境： `conda remove -n wechat_env --all`
